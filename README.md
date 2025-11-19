@@ -4,6 +4,8 @@
 
 This integration allows you to track your Flaschenpost.de orders in Home Assistant. It provides sensors for order status, order number, total price, and delivery time estimates.
 
+**Disclaimer**: This integration is not affiliated with, endorsed by, or connected to flaschenpost SE or any of its subsidiaries.
+
 ![Screenshot of Flaschenpost.de sensors](doc/screenshot.png)
 
 ## Features
