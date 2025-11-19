@@ -1,0 +1,15 @@
+[project]
+name = "ha-flaschenpost-de"
+version = "0.0.0"
+description = "Home Assistant integration for Flaschenpost"
+requires-python = ">=3.10"
+dependencies = [
+    "colorlog==6.9.0",
+    "homeassistant==2025.2.4",
+    "ruff==0.12.9",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
