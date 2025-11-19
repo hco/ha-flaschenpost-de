@@ -9,4 +9,4 @@ homeassistant:
 logger:
   default: info
   logs:
-    custom_components.integration_flaschenpost_de: debug
+    custom_components.flaschenpost_de: debug

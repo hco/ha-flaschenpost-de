@@ -17,7 +17,7 @@ This integration allows you to track your Flaschenpost.de orders in Home Assista
 
 ## Installation
 
-Install this integration via HACS or manually by copying the `custom_components/integration_flaschenpost_de` folder to your Home Assistant `custom_components` directory.
+Install this integration via HACS or manually by copying the `custom_components/flaschenpost_de` folder to your Home Assistant `custom_components` directory.
 
 ## Configuration
 
