@@ -1,9 +1,7 @@
 {
   "domain": "flaschenpost_de",
   "name": "Flaschenpost.de",
-  "codeowners": [
-    "@hco"
-  ],
+  "codeowners": ["@hco"],
   "config_flow": true,
   "documentation": "https://github.com/hco/ha-flaschenpost-de",
   "iot_class": "cloud_polling",
