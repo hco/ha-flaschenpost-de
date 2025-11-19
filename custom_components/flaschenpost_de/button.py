@@ -43,11 +43,8 @@ class FlaschenpostButton(FlaschenpostEntity, ButtonEntity):
     ) -> None:
         """Initialize the button class."""
         super().__init__(coordinator)
-        self._attr_unique_id = (
-            f"{coordinator.config_entry.entry_id}_refresh_data"
-        )
+        self._attr_unique_id = f"{coordinator.config_entry.entry_id}_refresh_data"
 
     async def async_press(self) -> None:
         """Handle the button press."""
         await self.coordinator.async_request_refresh()
-
