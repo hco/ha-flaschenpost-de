@@ -6,7 +6,7 @@ This integration allows you to track your Flaschenpost.de orders in Home Assista
 
 **Disclaimer**: This integration is not affiliated with, endorsed by, or connected to flaschenpost SE or any of its subsidiaries.
 
-<img src="doc/screenshot.png" alt="Screenshot of Flaschenpost.de sensors" width="600">
+<img src="doc/screenshot.png" alt="Screenshot of Flaschenpost.de sensors" width="200">
 
 ## Features
 
