@@ -41,13 +41,11 @@ class FlaschenpostDataUpdateCoordinator(DataUpdateCoordinator):
                 # Active order found - use 10 minute interval
                 if self.update_interval != self._active_order_interval:
                     self.update_interval = self._active_order_interval
-            else:
-                # No active order - use 30 minute interval
-                if self.update_interval != self._default_interval:
-                    self.update_interval = self._default_interval
-
-            # Return order data or empty dict if no order
-            return order_data if order_data is not None else {}
+                return order_data
+            # No active order - use 30 minute interval
+            if self.update_interval != self._default_interval:
+                self.update_interval = self._default_interval
+            return {}  # noqa: TRY300
 
         except FlaschenpostApiClientAuthenticationError as exception:
             raise ConfigEntryAuthFailed(exception) from exception

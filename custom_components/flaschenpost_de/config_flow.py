@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import hashlib
+
 import voluptuous as vol
 from homeassistant import config_entries
 from homeassistant.helpers import selector
@@ -68,7 +69,11 @@ class FlaschenpostFlowHandler(config_entries.ConfigFlow, domain=DOMAIN):
             ),
             errors=_errors,
             description_placeholders={
-                "cookie_help": "Enter your flaschenpost.de session cookie. You can find it in your browser's developer tools under Application > Cookies when logged into flaschenpost.de",
+                "cookie_help": (
+                    "Enter your flaschenpost.de session cookie. "
+                    "You can find it in your browser's developer tools under "
+                    "Application > Cookies when logged into flaschenpost.de"
+                ),
             },
         )
 

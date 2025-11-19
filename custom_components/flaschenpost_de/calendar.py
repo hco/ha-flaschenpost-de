@@ -2,23 +2,25 @@
 
 from __future__ import annotations
 
-from datetime import datetime
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING
 
 from homeassistant.components.calendar import CalendarEntity, CalendarEvent
-from homeassistant.core import HomeAssistant
-from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.util import dt as dt_util
 
 from .entity import FlaschenpostEntity
 
 if TYPE_CHECKING:
+    from datetime import datetime
+
+    from homeassistant.core import HomeAssistant
+    from homeassistant.helpers.entity_platform import AddEntitiesCallback
+
     from .coordinator import FlaschenpostDataUpdateCoordinator
     from .data import FlaschenpostConfigEntry
 
 
 async def async_setup_entry(
-    hass: HomeAssistant,
+    _hass: HomeAssistant,
     entry: FlaschenpostConfigEntry,
     async_add_entities: AddEntitiesCallback,
 ) -> None:
@@ -39,7 +41,7 @@ class FlaschenpostCalendar(FlaschenpostEntity, CalendarEntity):
         self._attr_unique_id = f"{coordinator.config_entry.entry_id}_delivery_window"
 
     @property
-    def event(self) -> CalendarEvent | None:
+    def event(self) -> CalendarEvent | None:  # noqa: PLR0911
         """Return the next upcoming event."""
         order = self.coordinator.data
 
@@ -83,7 +85,7 @@ class FlaschenpostCalendar(FlaschenpostEntity, CalendarEntity):
 
     async def async_get_events(
         self,
-        hass: HomeAssistant,
+        _hass: HomeAssistant,
         start_date: datetime,
         end_date: datetime,
     ) -> list[CalendarEvent]:
@@ -93,8 +95,12 @@ class FlaschenpostCalendar(FlaschenpostEntity, CalendarEntity):
             return []
 
         # Check if event falls within the requested range
-        if event.start and event.end:
-            if event.start <= end_date and event.end >= start_date:
-                return [event]
+        if (
+            event.start
+            and event.end
+            and event.start <= end_date
+            and event.end >= start_date
+        ):
+            return [event]
 
         return []

@@ -101,7 +101,7 @@ class FlaschenpostSensor(FlaschenpostEntity, SensorEntity):
         )
 
     @property
-    def native_value(self) -> str | float | datetime | None:
+    def native_value(self) -> str | float | datetime | None:  # noqa: C901, PLR0915, PLR0911, PLR0912
         """Return the native value of the sensor."""
         order = self.coordinator.data
 
