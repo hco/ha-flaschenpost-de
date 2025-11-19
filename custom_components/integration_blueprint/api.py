@@ -1,4 +1,4 @@
-"""Sample API Client."""
+"""Flaschenpost API Client."""
 
 from __future__ import annotations
 
@@ -8,19 +8,21 @@ from typing import Any
 import aiohttp
 import async_timeout
 
+from .const import API_URL
 
-class IntegrationBlueprintApiClientError(Exception):
+
+class FlaschenpostApiClientError(Exception):
     """Exception to indicate a general API error."""
 
 
-class IntegrationBlueprintApiClientCommunicationError(
-    IntegrationBlueprintApiClientError,
+class FlaschenpostApiClientCommunicationError(
+    FlaschenpostApiClientError,
 ):
     """Exception to indicate a communication error."""
 
 
-class IntegrationBlueprintApiClientAuthenticationError(
-    IntegrationBlueprintApiClientError,
+class FlaschenpostApiClientAuthenticationError(
+    FlaschenpostApiClientError,
 ):
     """Exception to indicate an authentication error."""
 
@@ -28,42 +30,43 @@ class IntegrationBlueprintApiClientAuthenticationError(
 def _verify_response_or_raise(response: aiohttp.ClientResponse) -> None:
     """Verify that the response is valid."""
     if response.status in (401, 403):
-        msg = "Invalid credentials"
-        raise IntegrationBlueprintApiClientAuthenticationError(
+        msg = "Invalid cookie - authentication failed"
+        raise FlaschenpostApiClientAuthenticationError(
             msg,
         )
     response.raise_for_status()
 
 
-class IntegrationBlueprintApiClient:
-    """Sample API Client."""
+class FlaschenpostApiClient:
+    """Flaschenpost API Client."""
 
     def __init__(
         self,
-        username: str,
-        password: str,
+        cookie: str,
         session: aiohttp.ClientSession,
     ) -> None:
-        """Sample API Client."""
-        self._username = username
-        self._password = password
+        """Initialize Flaschenpost API Client."""
+        self._cookie = cookie
         self._session = session
 
-    async def async_get_data(self) -> Any:
-        """Get data from the API."""
-        return await self._api_wrapper(
+    async def async_get_active_order(self) -> dict[str, Any] | None:
+        """Get active order from the API."""
+        response_data = await self._api_wrapper(
             method="get",
-            url="https://jsonplaceholder.typicode.com/posts/1",
+            url=API_URL,
+            headers={"Cookie": self._cookie},
         )
 
-    async def async_set_title(self, value: str) -> Any:
-        """Get data from the API."""
-        return await self._api_wrapper(
-            method="patch",
-            url="https://jsonplaceholder.typicode.com/posts/1",
-            data={"title": value},
-            headers={"Content-type": "application/json; charset=UTF-8"},
-        )
+        # Check if there are any results
+        if not response_data or not response_data.get("results"):
+            return None
+
+        # Return the first order if available
+        results = response_data.get("results", [])
+        if results and len(results) > 0:
+            return results[0]
+
+        return None
 
     async def _api_wrapper(
         self,
@@ -86,16 +89,16 @@ class IntegrationBlueprintApiClient:
 
         except TimeoutError as exception:
             msg = f"Timeout error fetching information - {exception}"
-            raise IntegrationBlueprintApiClientCommunicationError(
+            raise FlaschenpostApiClientCommunicationError(
                 msg,
             ) from exception
         except (aiohttp.ClientError, socket.gaierror) as exception:
             msg = f"Error fetching information - {exception}"
-            raise IntegrationBlueprintApiClientCommunicationError(
+            raise FlaschenpostApiClientCommunicationError(
                 msg,
             ) from exception
         except Exception as exception:  # pylint: disable=broad-except
             msg = f"Something really wrong happened! - {exception}"
-            raise IntegrationBlueprintApiClientError(
+            raise FlaschenpostApiClientError(
                 msg,
             ) from exception

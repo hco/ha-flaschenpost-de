@@ -1,25 +1,24 @@
-"""Adds config flow for Blueprint."""
+"""Adds config flow for Flaschenpost."""
 
 from __future__ import annotations
 
+import hashlib
 import voluptuous as vol
 from homeassistant import config_entries
-from homeassistant.const import CONF_PASSWORD, CONF_USERNAME
 from homeassistant.helpers import selector
 from homeassistant.helpers.aiohttp_client import async_create_clientsession
-from slugify import slugify
 
 from .api import (
-    IntegrationBlueprintApiClient,
-    IntegrationBlueprintApiClientAuthenticationError,
-    IntegrationBlueprintApiClientCommunicationError,
-    IntegrationBlueprintApiClientError,
+    FlaschenpostApiClient,
+    FlaschenpostApiClientAuthenticationError,
+    FlaschenpostApiClientCommunicationError,
+    FlaschenpostApiClientError,
 )
-from .const import DOMAIN, LOGGER
+from .const import CONF_COOKIE, DOMAIN, LOGGER
 
 
-class BlueprintFlowHandler(config_entries.ConfigFlow, domain=DOMAIN):
-    """Config flow for Blueprint."""
+class FlaschenpostFlowHandler(config_entries.ConfigFlow, domain=DOMAIN):
+    """Config flow for Flaschenpost."""
 
     VERSION = 1
 
@@ -31,29 +30,27 @@ class BlueprintFlowHandler(config_entries.ConfigFlow, domain=DOMAIN):
         _errors = {}
         if user_input is not None:
             try:
-                await self._test_credentials(
-                    username=user_input[CONF_USERNAME],
-                    password=user_input[CONF_PASSWORD],
+                await self._test_cookie(
+                    cookie=user_input[CONF_COOKIE],
                 )
-            except IntegrationBlueprintApiClientAuthenticationError as exception:
+            except FlaschenpostApiClientAuthenticationError as exception:
                 LOGGER.warning(exception)
                 _errors["base"] = "auth"
-            except IntegrationBlueprintApiClientCommunicationError as exception:
+            except FlaschenpostApiClientCommunicationError as exception:
                 LOGGER.error(exception)
                 _errors["base"] = "connection"
-            except IntegrationBlueprintApiClientError as exception:
+            except FlaschenpostApiClientError as exception:
                 LOGGER.exception(exception)
                 _errors["base"] = "unknown"
             else:
-                await self.async_set_unique_id(
-                    ## Do NOT use this in production code
-                    ## The unique_id should never be something that can change
-                    ## https://developers.home-assistant.io/docs/config_entries_config_flow_handler#unique-ids
-                    unique_id=slugify(user_input[CONF_USERNAME])
-                )
+                # Use hash of cookie as unique_id (stable but doesn't expose cookie)
+                cookie_hash = hashlib.sha256(
+                    user_input[CONF_COOKIE].encode()
+                ).hexdigest()[:16]
+                await self.async_set_unique_id(unique_id=cookie_hash)
                 self._abort_if_unique_id_configured()
                 return self.async_create_entry(
-                    title=user_input[CONF_USERNAME],
+                    title="Flaschenpost.de",
                     data=user_input,
                 )
 
@@ -61,29 +58,24 @@ class BlueprintFlowHandler(config_entries.ConfigFlow, domain=DOMAIN):
             step_id="user",
             data_schema=vol.Schema(
                 {
-                    vol.Required(
-                        CONF_USERNAME,
-                        default=(user_input or {}).get(CONF_USERNAME, vol.UNDEFINED),
-                    ): selector.TextSelector(
+                    vol.Required(CONF_COOKIE): selector.TextSelector(
                         selector.TextSelectorConfig(
                             type=selector.TextSelectorType.TEXT,
-                        ),
-                    ),
-                    vol.Required(CONF_PASSWORD): selector.TextSelector(
-                        selector.TextSelectorConfig(
-                            type=selector.TextSelectorType.PASSWORD,
+                            multiline=True,
                         ),
                     ),
                 },
             ),
             errors=_errors,
+            description_placeholders={
+                "cookie_help": "Enter your flaschenpost.de session cookie. You can find it in your browser's developer tools under Application > Cookies when logged into flaschenpost.de",
+            },
         )
 
-    async def _test_credentials(self, username: str, password: str) -> None:
-        """Validate credentials."""
-        client = IntegrationBlueprintApiClient(
-            username=username,
-            password=password,
+    async def _test_cookie(self, cookie: str) -> None:
+        """Validate cookie."""
+        client = FlaschenpostApiClient(
+            cookie=cookie,
             session=async_create_clientsession(self.hass),
         )
-        await client.async_get_data()
+        await client.async_get_active_order()

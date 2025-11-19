@@ -1,8 +1,10 @@
-"""Constants for integration_blueprint."""
+"""Constants for flaschenpost_de."""
 
 from logging import Logger, getLogger
 
 LOGGER: Logger = getLogger(__package__)
 
-DOMAIN = "integration_blueprint"
-ATTRIBUTION = "Data provided by http://jsonplaceholder.typicode.com/"
+DOMAIN = "flaschenpost_de"
+ATTRIBUTION = "Data provided by flaschenpost.de"
+API_URL = "https://www.flaschenpost.de/api/myaccount/order/active/0"
+CONF_COOKIE = "cookie"

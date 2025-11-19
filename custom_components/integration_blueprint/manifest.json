@@ -1,12 +1,12 @@
 {
-  "domain": "integration_blueprint",
-  "name": "Integration blueprint",
+  "domain": "flaschenpost_de",
+  "name": "Flaschenpost.de",
   "codeowners": [
-    "@ludeeus"
+    "@hco"
   ],
   "config_flow": true,
-  "documentation": "https://github.com/ludeeus/integration_blueprint",
+  "documentation": "https://github.com/hco/ha-flaschenpost-de",
   "iot_class": "cloud_polling",
-  "issue_tracker": "https://github.com/ludeeus/integration_blueprint/issues",
+  "issue_tracker": "https://github.com/hco/ha-flaschenpost-de/issues",
   "version": "0.1.0"
 }

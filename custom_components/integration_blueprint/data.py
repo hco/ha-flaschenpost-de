@@ -1,4 +1,4 @@
-"""Custom types for integration_blueprint."""
+"""Custom types for flaschenpost_de."""
 
 from __future__ import annotations
 
@@ -9,17 +9,17 @@ if TYPE_CHECKING:
     from homeassistant.config_entries import ConfigEntry
     from homeassistant.loader import Integration
 
-    from .api import IntegrationBlueprintApiClient
-    from .coordinator import BlueprintDataUpdateCoordinator
+    from .api import FlaschenpostApiClient
+    from .coordinator import FlaschenpostDataUpdateCoordinator
 
 
-type IntegrationBlueprintConfigEntry = ConfigEntry[IntegrationBlueprintData]
+type FlaschenpostConfigEntry = ConfigEntry[FlaschenpostData]
 
 
 @dataclass
-class IntegrationBlueprintData:
-    """Data for the Blueprint integration."""
+class FlaschenpostData:
+    """Data for the Flaschenpost integration."""
 
-    client: IntegrationBlueprintApiClient
-    coordinator: BlueprintDataUpdateCoordinator
+    client: FlaschenpostApiClient
+    coordinator: FlaschenpostDataUpdateCoordinator
     integration: Integration
