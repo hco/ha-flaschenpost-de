@@ -1,12 +1,12 @@
 # Flaschenpost.de Integration for Home Assistant
 
-[![Open your Home Assistant instance and show the add-on repository dialog with a specific repository URL.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=hco&repository=ha-flaschenpost-de)
+[![Open your Home Assistant instance and show the add-on repository dialog with a specific repository URL.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=hco&repository=ha-flaschenpost-de&category=integration)
 
 This integration allows you to track your Flaschenpost.de orders in Home Assistant. It provides sensors for order status, order number, total price, and delivery time estimates.
 
 **Disclaimer**: This integration is not affiliated with, endorsed by, or connected to flaschenpost SE or any of its subsidiaries.
 
-![Screenshot of Flaschenpost.de sensors](doc/screenshot.png)
+<img src="doc/screenshot.png" alt="Screenshot of Flaschenpost.de sensors" width="600">
 
 ## Features
 
