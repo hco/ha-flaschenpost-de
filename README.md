@@ -1,46 +1,39 @@
-# Notice
+# Flaschenpost.de Integration for Home Assistant
 
-The component and platforms in this repository are not meant to be used by a
-user, but as a "blueprint" that custom component developers can build
-upon, to make more awesome stuff.
+[![Open your Home Assistant instance and show the add-on repository dialog with a specific repository URL.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=hco&repository=ha-flaschenpost-de)
 
-HAVE FUN! 😎
+This integration allows you to track your Flaschenpost.de orders in Home Assistant. It provides sensors for order status, order number, total price, and delivery time estimates.
 
-## Why?
+![Screenshot of Flaschenpost.de sensors](doc/screenshot.png)
 
-This is simple, by having custom_components look (README + structure) the same
-it is easier for developers to help each other and for users to start using them.
+## Features
 
-If you are a developer and you want to add things to this "blueprint" that you think more
-developers will have use for, please open a PR to add it :)
+- **Order Status**: Current status of your active order
+- **Order Number**: Your order number
+- **Total Price**: Total price of your order in EUR
+- **Delivery ETA**: Estimated delivery time window (from and until)
 
-## What?
+## Installation
 
-This repository contains multiple files, here is a overview:
+Install this integration via HACS or manually by copying the `custom_components/integration_flaschenpost_de` folder to your Home Assistant `custom_components` directory.
 
-File | Purpose | Documentation
--- | -- | --
-`.devcontainer.json` | Used for development/testing with Visual Studio Code. | [Documentation](https://code.visualstudio.com/docs/remote/containers)
-`.github/ISSUE_TEMPLATE/*.yml` | Templates for the issue tracker | [Documentation](https://help.github.com/en/github/building-a-strong-community/configuring-issue-templates-for-your-repository)
-`custom_components/integration_blueprint/*` | Integration files, this is where everything happens. | [Documentation](https://developers.home-assistant.io/docs/creating_component_index)
-`CONTRIBUTING.md` | Guidelines on how to contribute. | [Documentation](https://help.github.com/en/github/building-a-strong-community/setting-guidelines-for-repository-contributors)
-`LICENSE` | The license file for the project. | [Documentation](https://help.github.com/en/github/creating-cloning-and-archiving-repositories/licensing-a-repository)
-`README.md` | The file you are reading now, should contain info about the integration, installation and configuration instructions. | [Documentation](https://help.github.com/en/github/writing-on-github/basic-writing-and-formatting-syntax)
-`requirements.txt` | Python packages used for development/lint/testing this integration. | [Documentation](https://pip.pypa.io/en/stable/user_guide/#requirements-files)
+## Configuration
 
-## How?
+1. Go to **Settings** → **Devices & Services** → **Add Integration**
+2. Search for **Flaschenpost.de** and select it
+3. Enter your session cookie (see instructions below)
 
-1. Create a new repository in GitHub, using this repository as a template by clicking the "Use this template" button in the GitHub UI.
-1. Open your new repository in Visual Studio Code devcontainer (Preferably with the "`Dev Containers: Clone Repository in Named Container Volume...`" option).
-1. Rename all instances of the `integration_blueprint` to `custom_components/<your_integration_domain>` (e.g. `custom_components/awesome_integration`).
-1. Rename all instances of the `Integration Blueprint` to `<Your Integration Name>` (e.g. `Awesome Integration`).
-1. Run the `scripts/develop` to start HA and test out your new integration.
+## How to Retrieve Your Session Cookie
 
-## Next steps
+1. Open your web browser and navigate to [flaschenpost.de](https://www.flaschenpost.de)
+2. Log in to your account
+3. Open your browser's Developer Tools:
+   - **Chrome/Edge**: Press `F12` or right-click → **Inspect** → **Application** tab
+   - **Firefox**: Press `F12` or right-click → **Inspect** → **Storage** tab → **Cookies**
+   - **Safari**: Enable Developer menu first, then press `Cmd+Option+I` → **Storage** tab → **Cookies**
+4. Navigate to the **Cookies** section for `flaschenpost.de`
+5. Find the cookie that contains the session ID (for me it starts with `fp-retailer-visitor-id`)
+6. Copy the entire cookie value (including the cookie name and value, e.g., `fp-retailer-visitor-id=your-cookie-value-here`)
+7. Paste this into the integration configuration form
 
-These are some next steps you may want to look into:
-- Add tests to your integration, [`pytest-homeassistant-custom-component`](https://github.com/MatthewFlamm/pytest-homeassistant-custom-component) can help you get started.
-- Add brand images (logo/icon) to https://github.com/home-assistant/brands.
-- Create your first release.
-- Share your integration on the [Home Assistant Forum](https://community.home-assistant.io/).
-- Submit your integration to [HACS](https://hacs.xyz/docs/publish/start).
+**Note**: The cookie might expire after some time. If the integration stops working, you may need to retrieve a new cookie.
