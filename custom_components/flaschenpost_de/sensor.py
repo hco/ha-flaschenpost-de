@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-from datetime import datetime
 from typing import TYPE_CHECKING
 
 from homeassistant.components.sensor import (
@@ -15,6 +14,8 @@ from homeassistant.util import dt as dt_util
 from .entity import FlaschenpostEntity
 
 if TYPE_CHECKING:
+    from datetime import datetime
+
     from homeassistant.core import HomeAssistant
     from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
@@ -49,6 +50,22 @@ ENTITY_DESCRIPTIONS = (
         name="Delivery ETA Until",
         icon="mdi:clock-time-four",
         device_class=SensorDeviceClass.TIMESTAMP,
+    ),
+    SensorEntityDescription(
+        key="current_stops_before_arrival",
+        name="Current Stops Before Arrival",
+        icon="mdi:map-marker-distance",
+    ),
+    SensorEntityDescription(
+        key="current_estimated_time_of_arrival",
+        name="Current Estimated Time of Arrival",
+        icon="mdi:clock-time-four",
+        device_class=SensorDeviceClass.TIMESTAMP,
+    ),
+    SensorEntityDescription(
+        key="trip_stop",
+        name="Trip Stop",
+        icon="mdi:map-marker",
     ),
 )
 
@@ -139,4 +156,53 @@ class FlaschenpostSensor(FlaschenpostEntity, SensorEntity):
                         pass
             return None
 
+        if key == "current_stops_before_arrival":
+            custom_fields = order.get("custom", {})
+            if custom_fields:
+                fields = custom_fields.get("fields", {})
+                stops = fields.get("CurrentStopsBeforeArrival")
+                if stops is not None:
+                    try:
+                        return int(stops)
+                    except (ValueError, TypeError):
+                        return stops
+            return None
+
+        if key == "current_estimated_time_of_arrival":
+            custom_fields = order.get("custom", {})
+            if custom_fields:
+                fields = custom_fields.get("fields", {})
+                eta_str = fields.get("CurrentEstimatedTimeOfArrival")
+                if eta_str:
+                    try:
+                        eta = dt_util.parse_datetime(eta_str)
+                        if eta:
+                            return eta
+                    except (ValueError, TypeError):
+                        pass
+            return None
+
+        if key == "trip_stop":
+            custom_fields = order.get("custom", {})
+            if custom_fields:
+                fields = custom_fields.get("fields", {})
+                return fields.get("TripStop")
+
         return None
+
+    @property
+    def extra_state_attributes(self) -> dict[str, datetime | None]:
+        """Return extra state attributes."""
+        key = self.entity_description.key
+
+        # Add updated_at attribute for the new in-transit sensors
+        if key in (
+            "current_stops_before_arrival",
+            "current_estimated_time_of_arrival",
+            "trip_stop",
+        ):
+            return {
+                "updated_at": self.coordinator.last_update_success,
+            }
+
+        return {}
